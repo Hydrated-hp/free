@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free WiFi</title>
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    font-family: Arial, sans-serif;
+    background-color: black;
+    color: red;
+    overflow: hidden;
+  }
+
+  .loading {
+    font-size: 2rem;
+    text-shadow: 0 0 10px red;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .dot {
+    animation: blink 1s infinite;
+    font-weight: bold;
+    margin-left: 5px;
+  }
+
+  .dot:nth-child(2) { animation-delay: 0.2s; }
+  .dot:nth-child(3) { animation-delay: 0.4s; }
+
+  @keyframes blink {
+    0%, 50%, 100% { opacity: 1; }
+    25%, 75% { opacity: 0; }
+  }
+
+  video {
+    max-width: 80%;
+    border: 3px solid red;
+    border-radius: 10px;
+    display: none;
+  }
+</style>
+</head>
+<body>
+
+<div class="loading" id="status">
+  Connecting to WiFi
+  <span class="dot">.</span>
+  <span class="dot">.</span>
+  <span class="dot">.</span>
+</div>
+
+<video id="myVideo" autoplay muted>
+  <source src="video.mp4" type="video/mp4">
+  Your browser does not support HTML5 video.
+</video>
+
+<script>
+  setTimeout(() => {
+    const status = document.getElementById('status');
+    const video = document.getElementById('myVideo');
+
+    // hide loading instantly
+    status.style.display = 'none';
+
+    // show video instantly
+    video.style.display = 'block';
+    video.play(); // autoplay if muted
+  }, 3000); // 3 seconds delay
+</script>
+
+</body>
+</html>
